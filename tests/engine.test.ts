@@ -7,7 +7,7 @@ import { SEED_WORDS } from '../src/data/seedWords';
 import { SENTENCES, checkOrder } from '../src/data/sentences';
 import { checkEnglish, checkChinese } from '../src/lib/answer';
 import { parsePasted, parseCSV } from '../src/lib/importers';
-import { streaks } from '../src/lib/progress';
+import { streaks, dailyQuests } from '../src/lib/progress';
 import { tonePick } from '../src/lib/questions';
 import { dayKey, addDays, DAY_MS } from '../src/lib/date';
 
@@ -224,5 +224,16 @@ describe('import', () => {
   it('flags invalid lines', () => {
     const rows = parsePasted('hello world');
     expect(rows[0].error).toBeTruthy();
+  });
+});
+
+describe('daily quests', () => {
+  it('returns four distinct quests for every day over ten years', () => {
+    for (let i = 0; i < 3653; i++) {
+      const day = dayKey(addDays(new Date(2026, 0, 1).getTime(), i));
+      const ids = dailyQuests(day).map((q) => q?.id);
+      expect(ids, day).not.toContain(undefined);
+      expect(new Set(ids).size, day).toBe(4);
+    }
   });
 });
