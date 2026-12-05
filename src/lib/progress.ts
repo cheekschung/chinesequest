@@ -121,7 +121,7 @@ function hash(s: string) {
 export function dailyQuests(day = dayKey()): QuestDef[] {
   const h = hash(day);
   const a = h % DAILY_ROTATING.length;
-  let b = (h >> 8) % DAILY_ROTATING.length;
+  let b = (h >>> 8) % DAILY_ROTATING.length;
   if (b === a) b = (b + 1) % DAILY_ROTATING.length;
   return [...DAILY_FIXED, DAILY_ROTATING[a], DAILY_ROTATING[b]];
 }
