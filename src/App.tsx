@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { startAutoSync } from './lib/sync/auto';
 import { AppDataProvider, useRoute } from './store/app';
 import { Layout } from './components/Layout';
 import { FxLayer } from './components/FxLayer';
@@ -79,6 +80,8 @@ export default function App() {
       .then(() => setReady(true))
       .catch((e) => setError(String(e?.message ?? e)));
   }, []);
+  // only after the local database is ready; sync never blocks rendering
+  useEffect(() => (ready ? startAutoSync() : undefined), [ready]);
   if (!ready) return <Splash error={error} />;
   return (
     <AppDataProvider fallback={<Splash />}>

@@ -8,6 +8,7 @@ import { chineseVoices, onVoicesChanged, speak, configureSpeech, speechSupported
 import { toast } from '../lib/bus';
 import { Card, Confirm, Modal, PageHeader, Segmented, Toggle } from '../components/ui';
 import { Avatar } from '../components/Layout';
+import { SyncSettings } from '../components/SyncSettings';
 import { DIRECTIONS } from '../components/FlashcardSession';
 import type { FlashDirection, Settings as S } from '../types';
 
@@ -113,6 +114,8 @@ export default function Settings() {
           </Row>
         </Group>
 
+        <SyncSettings />
+
         <Group title="Backup & data">
           <Row label="Export full backup" hint="Vocabulary, progress, XP, achievements and settings as JSON">
             <div className="flex gap-2">
@@ -168,7 +171,7 @@ export default function Settings() {
 
         <Card className="p-5 text-sm text-muted">
           <div className="mb-2 font-semibold text-ink">About your data</div>
-          ChineseQuest stores everything in this browser's IndexedDB, so refreshing or closing the tab keeps your progress. Data doesn't sync between devices or browsers: export a backup here and restore it on the other device. Clearing site data in the browser erases it, so export a backup now and then.
+          ChineseQuest stores everything in this browser's IndexedDB, so refreshing or closing the tab keeps your progress. Sign in under Sync across devices to share it with your phone and computer. Without signing in, clearing site data erases it, so export a backup now and then.
         </Card>
       </div>
 
