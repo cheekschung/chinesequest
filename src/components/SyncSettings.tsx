@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { runSync, signInAndSync, signOutOfSync, useSyncStatus } from '../lib/sync/auto';
+import { useEffect, useState, type FormEvent } from 'react';
+import { runSync, showAccount, signInAndSync, signOutOfSync, useSyncStatus } from '../lib/sync/auto';
 import { Card } from './ui';
 
 export function SyncSettings() {
@@ -7,6 +7,8 @@ export function SyncSettings() {
   const [form, setForm] = useState({ email: '', password: '' });
   const [message, setMessage] = useState('');
   const [working, setWorking] = useState(false);
+
+  useEffect(() => void showAccount(), []);
 
   const submit = async (create: boolean) => {
     setWorking(true);

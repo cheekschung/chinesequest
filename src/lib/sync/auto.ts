@@ -27,6 +27,16 @@ const signedIn = () => {
   }
 };
 
+/** Show who is signed in even when offline, where no sync runs. */
+export async function showAccount() {
+  if (!signedIn()) return;
+  try {
+    set({ email: await (await load()).currentEmail() });
+  } catch {
+    /* the next sync reports errors */
+  }
+}
+
 export async function runSync() {
   set({ busy: true });
   try {
