@@ -19,6 +19,10 @@
   --t3: 5 150 105;
   --t4: 37 99 235;
   --t5: 120 130 150;
+  --pos-noun: 3 105 161;
+  --pos-verb: 194 65 12;
+  --pos-adj: 190 24 93;
+  --pos-adv: 77 124 15;
   color-scheme: light;
 }
 .dark {
@@ -38,6 +42,10 @@
   --t3: 52 211 153;
   --t4: 96 165 250;
   --t5: 148 163 184;
+  --pos-noun: 56 189 248;
+  --pos-verb: 251 146 60;
+  --pos-adj: 244 114 182;
+  --pos-adv: 163 230 53;
   color-scheme: dark;
 }
 [data-accent='ocean'] { --accent: 14 165 233; --accent2: 20 184 166; }
@@ -65,6 +73,12 @@ body {
   .btn-danger { @apply btn bg-bad/15 text-bad hover:bg-bad/25; }
   .input { @apply w-full rounded-xl bg-surface2 border border-line px-3 py-2.5 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 placeholder:text-muted/70; }
   .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium; }
+  .pos-badge { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[11px] font-semibold; color: rgb(var(--pos)); border-color: rgb(var(--pos) / 0.35); background: rgb(var(--pos) / 0.12); }
+  .pos-noun { --pos: var(--pos-noun); }
+  .pos-verb { --pos: var(--pos-verb); }
+  .pos-adj { --pos: var(--pos-adj); }
+  .pos-adv { --pos: var(--pos-adv); }
+  .pos-other { --pos: var(--muted); }
   .focus-ring { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70; }
   .label { @apply text-xs font-medium uppercase tracking-wider text-muted; }
 }

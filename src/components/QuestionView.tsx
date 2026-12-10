@@ -11,6 +11,7 @@ import { speak } from '../lib/speech';
 import { sfx } from '../lib/sfx';
 import { useAudioReady, useSettings } from '../store/app';
 import { AudioButton, Hanzi, Pinyin } from './Hanzi';
+import { PosBadge } from './PosBadge';
 import { SentenceTiles, makeTiles, type Tile } from './SentenceTiles';
 import { Kbd, cx, useHotkeys } from './ui';
 import { segment, stripTones } from '../lib/pinyin';
@@ -29,7 +30,7 @@ export function WordDetails({ w, showExample = true }: { w: Word; showExample?: 
         <Hanzi text={w.hanzi} traditional={w.traditional} size="sm" />
         <Pinyin text={w.pinyin} className="text-lg" force />
         <AudioButton text={w.hanzi} size={16} />
-        {w.pos && <span className="chip bg-surface2 text-muted">{w.pos}</span>}
+        <PosBadge pos={w.pos} />
       </div>
       <div className="mt-1 text-ink">{w.definition}</div>
       {showExample && w.exampleZh && (
@@ -215,7 +216,7 @@ export function QuestionView({
         {(q.kind === 'mc_hanzi' || q.kind === 'type_hanzi' || q.kind === 'type_pinyin') && w && (
           <>
             <div className="text-2xl font-semibold sm:text-3xl">{w.definition}</div>
-            {w.pos && <div className="mt-1 text-sm text-muted">{w.pos}</div>}
+            <PosBadge pos={w.pos} className="mt-2" />
           </>
         )}
         {(q.kind === 'listen_hanzi' || q.kind === 'listen_meaning' || q.kind === 'listen_type') && w && <ListenPrompt text={w.hanzi} auto={s.autoAudio} fallback={w.pinyin} />}

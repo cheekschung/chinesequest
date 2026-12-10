@@ -9,6 +9,7 @@ import { speak } from '../lib/speech';
 import { sfx } from '../lib/sfx';
 import { useSettings, useAudioReady, navigate } from '../store/app';
 import { Hanzi, Pinyin, AudioButton } from './Hanzi';
+import { PosBadge } from './PosBadge';
 import { Card, Kbd, ProgressBar, cx, useHotkeys } from './ui';
 import { ComboBadge, RoundSummary, type RoundStats } from './QuizRunner';
 import { weakestSkill } from '../lib/mastery';
@@ -140,7 +141,7 @@ export function FlashcardSession({ words, direction, mode, label, onExit, onAgai
         return (
           <>
             <div className="text-3xl font-semibold">{w.definition}</div>
-            {w.pos && <div className="mt-2 text-sm text-muted">{w.pos}</div>}
+            <PosBadge pos={w.pos} className="mt-3" />
           </>
         );
       case 'py-zh':
@@ -203,7 +204,7 @@ export function FlashcardSession({ words, direction, mode, label, onExit, onAgai
               <AudioButton text={w.hanzi} size={16} />
             </div>
             <div className="mt-2 text-lg">{w.definition}</div>
-            {w.pos && <div className="mt-1 chip bg-surface2 text-muted">{w.pos}</div>}
+            <PosBadge pos={w.pos} className="mt-2" />
             {w.exampleZh && (
               <div className="mt-4 w-full rounded-xl bg-surface2/70 p-3 text-left" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-start gap-2">
