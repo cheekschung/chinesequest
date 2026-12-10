@@ -5,6 +5,7 @@ import { pinyin as toPinyin } from 'pinyin-pro';
 import type { Word } from '../types';
 import { numberedToMarked } from './pinyin';
 import { cleanHanzi } from './answer';
+import { posInfo } from './pos';
 
 export interface ImportRow {
   hanzi: string;
@@ -77,7 +78,7 @@ function finalize(r: Partial<ImportRow>): ImportRow {
     traditional: r.traditional?.trim() || undefined,
     pinyin: numberedToMarked((r.pinyin ?? '').trim()),
     definition: (r.definition ?? '').trim(),
-    pos: r.pos?.trim() || undefined,
+    pos: r.pos?.trim() ? posInfo(r.pos).label : undefined,
     exampleZh: r.exampleZh?.trim() || undefined,
     examplePinyin: r.examplePinyin ? numberedToMarked(r.examplePinyin.trim()) : undefined,
     exampleEn: r.exampleEn?.trim() || undefined,

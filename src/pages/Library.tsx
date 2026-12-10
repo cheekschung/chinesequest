@@ -13,6 +13,7 @@ import { newProgress } from '../lib/mastery';
 import { toast } from '../lib/bus';
 import { checkAchievements } from '../lib/record';
 import { AudioButton, Hanzi, Pinyin } from '../components/Hanzi';
+import { PosBadge } from '../components/PosBadge';
 import { Card, Confirm, EmptyState, Modal, PageHeader, ProgressBar, Segmented, cx } from '../components/ui';
 import { isDue } from '../lib/srs';
 
@@ -323,9 +324,9 @@ function WordRow({ w, selected, onSelect, onEdit, onDelete }: { w: Word; selecte
           <Hanzi text={w.hanzi} traditional={w.traditional} size="sm" />
           <Pinyin text={w.pinyin} className="text-sm" force />
           <span className="text-sm text-ink/90">{w.definition}</span>
+          <PosBadge pos={w.pos} />
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
-          {w.pos && <span className="chip bg-surface2 !py-0.5">{w.pos}</span>}
           {w.lesson && <span className="chip bg-surface2 !py-0.5">{w.lesson}</span>}
           {w.topic && <span className="chip bg-surface2 !py-0.5">{w.topic}</span>}
           {due && <span className="chip bg-accent/15 !py-0.5 text-accent">Due</span>}
