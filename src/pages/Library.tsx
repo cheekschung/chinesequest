@@ -14,6 +14,7 @@ import { toast } from '../lib/bus';
 import { checkAchievements } from '../lib/record';
 import { AudioButton, Hanzi, Pinyin } from '../components/Hanzi';
 import { PosBadge } from '../components/PosBadge';
+import { posList } from '../lib/pos';
 import { Card, Confirm, EmptyState, Modal, PageHeader, ProgressBar, Segmented, cx } from '../components/ui';
 import { isDue } from '../lib/srs';
 
@@ -38,7 +39,7 @@ export default function Library() {
     const lessons = [...new Set(words.map((w) => w.lesson).filter(Boolean))].sort() as string[];
     const topics = [...new Set(words.map((w) => w.topic).filter(Boolean))].sort() as string[];
     const hsks = [...new Set(words.map((w) => w.hsk).filter(Boolean))].sort() as number[];
-    const poss = [...new Set(words.map((w) => w.pos).filter(Boolean))].sort() as string[];
+    const poss = [...new Set(words.flatMap(posList))].sort();
     return { lessons, topics, hsks, poss };
   }, [words]);
 
@@ -55,7 +56,7 @@ export default function Library() {
         if (k === 'lesson' && w.lesson !== v) return false;
         if (k === 'topic' && w.topic !== v) return false;
         if (k === 'hsk' && String(w.hsk) !== v) return false;
-        if (k === 'pos' && w.pos !== v) return false;
+        if (k === 'pos' && !posList(w).includes(v)) return false;
       }
       if (!raw) return true;
       return (
@@ -322,7 +323,7 @@ function WordRow({ w, selected, onSelect, onEdit, onDelete }: { w: Word; selecte
       <button className="focus-ring min-w-0 flex-1 text-left" onClick={onEdit}>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
           <Hanzi text={w.hanzi} traditional={w.traditional} size="sm" />
-          <PosBadge pos={w.pos} className="self-center" />
+          <PosBadge word={w} className="self-center" />
           <Pinyin text={w.pinyin} className="text-sm" force />
           <span className="text-sm text-ink/90">{w.definition}</span>
         </div>

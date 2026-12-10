@@ -21,3 +21,23 @@ export function posInfo(raw: string): { label: string; zh?: string; tone: PosTon
   const hit = TYPES.find(([label, zh, , aliases]) => key === label.toLowerCase() || key === zh || aliases.includes(key));
   return hit ? { label: hit[0], zh: hit[1], tone: hit[2] } : { label: raw.trim(), tone: 'other' };
 }
+
+// Built-in words that are commonly used as a second type: [stored type, also used as].
+const ALSO: Record<string, [string, string]> = {
+  考试: ['Noun', 'Verb'],
+  工作: ['Verb', 'Noun'],
+  练习: ['Verb', 'Noun'],
+  生气: ['Adjective', 'Verb'],
+  感动: ['Adjective', 'Verb'],
+  满意: ['Adjective', 'Verb'],
+  明白: ['Verb', 'Adjective'],
+  还是: ['Conjunction', 'Adverb'],
+};
+
+/** All types of a word. The second one is looked up, so words already saved on a device get it too. */
+export function posList(w: { hanzi: string; pos?: string }): string[] {
+  if (!w.pos?.trim()) return [];
+  const { label } = posInfo(w.pos);
+  const also = ALSO[w.hanzi];
+  return also?.[0] === label ? [...also] : [label];
+}

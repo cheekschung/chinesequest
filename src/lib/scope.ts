@@ -1,4 +1,5 @@
 // Word scopes: which words a game or practice session uses.
+import { posList } from './pos';
 import type { SkillKey, VocabSet, Word } from '../types';
 import { bandOf, wordMastery, BAND_META } from './mastery';
 import { isDue } from './srs';
@@ -23,7 +24,7 @@ export function filterWords(words: Word[], sets: VocabSet[], scope: string, now 
     case 'hsk':
       return words.filter((w) => String(w.hsk ?? '') === arg);
     case 'pos':
-      return words.filter((w) => (w.pos ?? '').toLowerCase() === arg.toLowerCase());
+      return words.filter((w) => posList(w).some((p) => p.toLowerCase() === arg.toLowerCase()));
     case 'fav':
       return words.filter((w) => w.favorite);
     case 'band':

@@ -28,7 +28,7 @@ export function WordDetails({ w, showExample = true }: { w: Word; showExample?: 
     <div>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <Hanzi text={w.hanzi} traditional={w.traditional} size="sm" />
-        <PosBadge pos={w.pos} />
+        <PosBadge word={w} />
         <Pinyin text={w.pinyin} className="text-lg" force />
         <AudioButton text={w.hanzi} size={16} />
       </div>
@@ -216,7 +216,7 @@ export function QuestionView({
         {(q.kind === 'mc_hanzi' || q.kind === 'type_hanzi' || q.kind === 'type_pinyin') && w && (
           <>
             <div className="text-2xl font-semibold sm:text-3xl">{w.definition}</div>
-            <PosBadge pos={w.pos} className="mt-2" />
+            <div className="mt-2 flex flex-wrap justify-center gap-2"><PosBadge word={w} /></div>
           </>
         )}
         {(q.kind === 'listen_hanzi' || q.kind === 'listen_meaning' || q.kind === 'listen_type') && w && <ListenPrompt text={w.hanzi} auto={s.autoAudio} fallback={w.pinyin} />}

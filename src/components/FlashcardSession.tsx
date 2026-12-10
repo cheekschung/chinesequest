@@ -135,7 +135,7 @@ export function FlashcardSession({ words, direction, mode, label, onExit, onAgai
           <>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Hanzi text={w.hanzi} traditional={w.traditional} size="lg" />
-              <PosBadge pos={w.pos} />
+              <PosBadge word={w} />
             </div>
             {item.dir === 'zh-en' && s.showPinyin && <Pinyin text={w.pinyin} className="mt-3 text-xl" />}
           </>
@@ -144,7 +144,7 @@ export function FlashcardSession({ words, direction, mode, label, onExit, onAgai
         return (
           <>
             <div className="text-3xl font-semibold">{w.definition}</div>
-            <PosBadge pos={w.pos} className="mt-3" />
+            <div className="mt-3 flex flex-wrap justify-center gap-2"><PosBadge word={w} /></div>
           </>
         );
       case 'py-zh':
@@ -203,7 +203,7 @@ export function FlashcardSession({ words, direction, mode, label, onExit, onAgai
           <Card className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center overflow-y-auto p-6 text-center">
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Hanzi text={w.hanzi} traditional={w.traditional} size="md" />
-              <PosBadge pos={w.pos} />
+              <PosBadge word={w} />
             </div>
             <div className="mt-2 flex items-center gap-2">
               <Pinyin text={w.pinyin} className="text-2xl" force />
