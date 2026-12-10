@@ -322,9 +322,9 @@ function WordRow({ w, selected, onSelect, onEdit, onDelete }: { w: Word; selecte
       <button className="focus-ring min-w-0 flex-1 text-left" onClick={onEdit}>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
           <Hanzi text={w.hanzi} traditional={w.traditional} size="sm" />
+          <PosBadge pos={w.pos} className="self-center" />
           <Pinyin text={w.pinyin} className="text-sm" force />
           <span className="text-sm text-ink/90">{w.definition}</span>
-          <PosBadge pos={w.pos} />
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
           {w.lesson && <span className="chip bg-surface2 !py-0.5">{w.lesson}</span>}

@@ -28,9 +28,9 @@ export function WordDetails({ w, showExample = true }: { w: Word; showExample?: 
     <div>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <Hanzi text={w.hanzi} traditional={w.traditional} size="sm" />
+        <PosBadge pos={w.pos} />
         <Pinyin text={w.pinyin} className="text-lg" force />
         <AudioButton text={w.hanzi} size={16} />
-        <PosBadge pos={w.pos} />
       </div>
       <div className="mt-1 text-ink">{w.definition}</div>
       {showExample && w.exampleZh && (

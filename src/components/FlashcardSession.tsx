@@ -133,7 +133,10 @@ export function FlashcardSession({ words, direction, mode, label, onExit, onAgai
       case 'zh-py':
         return (
           <>
-            <Hanzi text={w.hanzi} traditional={w.traditional} size="lg" />
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Hanzi text={w.hanzi} traditional={w.traditional} size="lg" />
+              <PosBadge pos={w.pos} />
+            </div>
             {item.dir === 'zh-en' && s.showPinyin && <Pinyin text={w.pinyin} className="mt-3 text-xl" />}
           </>
         );
@@ -198,13 +201,15 @@ export function FlashcardSession({ words, direction, mode, label, onExit, onAgai
             </div>
           </Card>
           <Card className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center overflow-y-auto p-6 text-center">
-            <Hanzi text={w.hanzi} traditional={w.traditional} size="md" />
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Hanzi text={w.hanzi} traditional={w.traditional} size="md" />
+              <PosBadge pos={w.pos} />
+            </div>
             <div className="mt-2 flex items-center gap-2">
               <Pinyin text={w.pinyin} className="text-2xl" force />
               <AudioButton text={w.hanzi} size={16} />
             </div>
             <div className="mt-2 text-lg">{w.definition}</div>
-            <PosBadge pos={w.pos} className="mt-2" />
             {w.exampleZh && (
               <div className="mt-4 w-full rounded-xl bg-surface2/70 p-3 text-left" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-start gap-2">

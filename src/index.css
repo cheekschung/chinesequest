@@ -73,7 +73,7 @@ body {
   .btn-danger { @apply btn bg-bad/15 text-bad hover:bg-bad/25; }
   .input { @apply w-full rounded-xl bg-surface2 border border-line px-3 py-2.5 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 placeholder:text-muted/70; }
   .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium; }
-  .pos-badge { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[11px] font-semibold; color: rgb(var(--pos)); border-color: rgb(var(--pos) / 0.35); background: rgb(var(--pos) / 0.12); }
+  .pos-badge { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1 text-[13px] font-bold leading-none; color: rgb(var(--surface)); background: rgb(var(--pos)); }
   .pos-noun { --pos: var(--pos-noun); }
   .pos-verb { --pos: var(--pos-verb); }
   .pos-adj { --pos: var(--pos-adj); }
