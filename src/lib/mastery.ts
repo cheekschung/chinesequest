@@ -71,8 +71,8 @@ export function bandOf(m: number): MasteryBand {
 export const BAND_META: Record<MasteryBand, { label: string; color: string; range: string }> = {
   notStudied: { label: 'Not studied', color: 'rgb(var(--muted))', range: '0%' },
   needs: { label: 'Needs practice', color: 'rgb(var(--warn))', range: '1–39%' },
-  learning: { label: 'Learning', color: 'rgb(var(--accent2))', range: '40–69%' },
-  familiar: { label: 'Familiar', color: 'rgb(var(--accent))', range: '70–89%' },
+  learning: { label: 'Learning', color: 'rgb(var(--t4))', range: '40–69%' },
+  familiar: { label: 'Familiar', color: 'rgb(20 184 166)', range: '70–89%' },
   mastered: { label: 'Mastered', color: 'rgb(var(--good))', range: '90–100%' },
 };
 

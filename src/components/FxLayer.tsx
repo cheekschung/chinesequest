@@ -101,7 +101,7 @@ export function FxLayer() {
       <div className="pointer-events-none fixed bottom-24 left-1/2 z-[60] -translate-x-1/2 lg:bottom-10">
         <AnimatePresence>
           {xpPops.map((p) => (
-            <motion.div key={p.id} initial={{ opacity: 0, y: 10, scale: 0.8 }} animate={{ opacity: 1, y: -20, scale: 1 }} exit={{ opacity: 0, y: -50 }} transition={{ duration: 0.5 }} className="absolute -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-accent to-accent2 px-3 py-1 text-sm font-bold text-white shadow-lg">
+            <motion.div key={p.id} initial={{ opacity: 0, y: 10, scale: 0.8 }} animate={{ opacity: 1, y: -20, scale: 1 }} exit={{ opacity: 0, y: -50 }} transition={{ duration: 0.5 }} className="absolute -translate-x-1/2 whitespace-nowrap rounded-full glass-black px-3 py-1 text-sm font-bold">
               +{p.amount} XP
             </motion.div>
           ))}

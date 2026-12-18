@@ -64,7 +64,7 @@ function NavList({ collapsed, onPick }: { collapsed: boolean; onPick?: () => voi
             <Icon size={18} className={cx('shrink-0', active && 'text-accent')} />
             {!collapsed && <span className="truncate">{n.label}</span>}
             {n.path === '/review' && due > 0 && (
-              <span className={cx('rounded-full bg-accent px-1.5 text-[10px] font-bold text-white', collapsed ? 'absolute right-1 top-1' : 'ml-auto')}>{due}</span>
+              <span className={cx('rounded-full bg-accent px-1.5 text-[10px] font-bold text-bg', collapsed ? 'absolute right-1 top-1' : 'ml-auto')}>{due}</span>
             )}
           </a>
         );

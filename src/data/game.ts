@@ -56,7 +56,7 @@ export interface ShopItem {
 }
 
 export const SHOP: ShopItem[] = [
-  { id: 'theme-violet', kind: 'theme', name: 'Violet Night', price: 0, value: 'violet', preview: ['#7c5cff', '#3b82f6'] },
+  { id: 'theme-violet', kind: 'theme', name: 'Obsidian', price: 0, value: 'violet', preview: ['#18181b', '#52525b'] },
   { id: 'theme-ocean', kind: 'theme', name: 'Ocean', price: 150, value: 'ocean', preview: ['#0ea5e9', '#14b8a6'] },
   { id: 'theme-jade', kind: 'theme', name: 'Jade', price: 150, value: 'jade', preview: ['#10b981', '#84cc16'] },
   { id: 'theme-sunset', kind: 'theme', name: 'Sunset', price: 200, value: 'sunset', preview: ['#f97316', '#ec4899'] },
