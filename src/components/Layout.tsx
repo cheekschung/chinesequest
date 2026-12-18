@@ -76,7 +76,7 @@ function NavList({ collapsed, onPick }: { collapsed: boolean; onPick?: () => voi
 function Brand({ collapsed }: { collapsed: boolean }) {
   return (
     <a href="#/" className="focus-ring flex items-center gap-2.5 rounded-xl px-2 py-1">
-      <span className="font-han flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent2 text-lg font-bold text-white shadow-lg shadow-accent/30">学</span>
+      <span className="font-han flex h-9 w-9 shrink-0 items-center justify-center rounded-xl glass-black text-lg font-bold">学</span>
       {!collapsed && (
         <span>
           <span className="block text-base font-bold leading-tight">ChineseQuest</span>

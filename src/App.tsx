@@ -45,7 +45,7 @@ function Splash({ error }: { error?: string }) {
   return (
     <div className="flex h-full items-center justify-center p-6 text-center">
       <div>
-        <div className="font-han mx-auto mb-3 flex h-14 w-14 animate-pulse items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent2 text-2xl font-bold text-white">学</div>
+        <div className="font-han mx-auto mb-3 flex h-14 w-14 animate-pulse items-center justify-center rounded-2xl glass-black text-2xl font-bold">学</div>
         {error ? (
           <div className="max-w-md text-sm text-bad">
             ChineseQuest couldn't open its local database: {error}. Private browsing modes sometimes block storage; try a normal window.
